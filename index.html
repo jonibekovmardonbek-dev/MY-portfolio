@@ -4,131 +4,570 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mardonbek | My Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Mardonbek | Frontend Developer</title>
+    <meta name="description" content="Mardonbekning portfolio sayti. Frontend loyihalar, resume va aloqa ma'lumotlari.">
+    <link rel="icon" type="image/svg+xml" href="./logo-mj.svg">
+    <link rel="shortcut icon" href="./logo-mj.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
-
+    <script src="./script.js"></script>
 </head>
 
-<body class="p-4 md:p-10">
+<body id="search-results">
 
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 grid-rows-auto gap-4">
+    <div id="preloader"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
 
-        <div class="md:col-span-3 bento-card p-8 flex flex-col justify-center">
-            <span class="text-blue-400 font-medium mb-2">Salom, men</span>
-            <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-4">
-                Mardonbek <br>
-                <span class="gradient-text text-4xl md:text-6xl">Janibekov</span>
-            </h1>
-            <p class="text-gray-400 text-base md:text-lg max-w-md">
-                Men interaktiv, chiroyli va foydali veb-ilovalarni yarataman.
-            </p>
-            <h1 class="text-xl md:text-2xl font-semibold text-blue-400">Frontend developer</h1>
+    <header class="site-header">
+
+        <div class="container nav-wrap">
+            <a class="brand" href="#home" aria-label="Mardonbek Janibekov home">
+                <img src="./logo-mj.svg" alt="Mardonbek Janibekov Logo">
+            </a>
+            <nav class="nav">
+                <a href="#home" data-i18n="nav.home">Home</a>
+                <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+                <a href="#resume" data-i18n="nav.resume">Resume</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
+            </nav>
+            <div class="lang-switch" aria-label="Language switcher">
+                <button id="langCurrent" class="lang-current" type="button" aria-expanded="false">
+                    <span id="langCurrentLabel">UZ</span>
+                    <span class="lang-arrow">▼</span>
+                </button>
+                <div id="langMenu" class="lang-menu">
+                    <button class="lang-btn active" data-lang="uz" type="button">UZ</button>
+                    <button class="lang-btn" data-lang="ru" type="button">RU</button>
+                    <button class="lang-btn" data-lang="en" type="button">EN</button>
+                </div>
+            </div>
+            <a class="btn btn-sm" href="#contact" data-i18n="nav.cta">Get In Touch</a>
         </div>
-
-        <div
-            class="md:col-span-1 bento-card overflow-hidden flex items-center justify-center bg-gradient-to-br from-blue-500 to-teal-400">
-            <img src="./rasm1.jpeg" alt="Ismingiz" class="w-full h-full object-cover">
+        <div class="scroll-line" aria-hidden="true">
+            <span id="scrollProgress"></span>
         </div>
+    </header>
 
-        <div class="md:col-span-1 bento-card p-6 flex flex-col items-center justify-center">
-            <h3 class="text-3xl font-bold text-blue-400">5+</h3>
-            <p class="text-gray-400 text-sm">Tugallangan loyihalar</p>
+    <main>
+        <section id="home" class="hero section reveal">
+            <div class="container hero-grid">
+                <div class="hero-wrap">
+                    <p class="hero-label" data-i18n="hero.label">Frontend Developer</p>
+                    <h1 class="hero-title">Janibekov <span>Mardonbek</span></h1>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">
+                        Building reliable and intuitive digital experiences using React and modern frontend stack. Clean
+                        code, strong UI and smooth user experience.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn" href="#contact" data-i18n="hero.contact">Contact</a>
+                        <a class="btn btn-ghost" href="./resume.pdf" download data-i18n="hero.resume">Resume</a>
+                    </div>
+                    <div class="hero-contacts">
+                        <a href="mailto:mardonbekjonibekov564@gmail.com"><span class="contact-icon">✉</span><span
+                                data-i18n="hero.emailLabel">Email</span>: mardonbekjonibekov564@gmail.com</a>
+                        <a href="https://t.me/Mardonbek_Janibekov" target="_blank" rel="noopener noreferrer"><span
+                                class="contact-icon">✈</span><span data-i18n="hero.telegramLabel">Telegram</span>:
+                            @Mardonbek_Janibekov</a>
+                        <span><span class="contact-icon">⌖</span><span data-i18n="hero.locationLabel">Location</span>:
+                            <span data-i18n="hero.locationValue">Tashkent, Uzbekistan</span></span>
+                    </div>
+                </div>
+                <div class="hero-mark reveal">
+                    <img src="./logo-mj.svg" alt="MJ logo large">
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-i18n="portfolio.title">Featured Projects</h2>
+                    <p data-i18n="portfolio.subtitle">Ishlagan loyihalarimdan tanlangan kuchli ishlanmalar.</p>
+                </div>
+                <div class="projects-grid">
+                    <article class="project reveal">
+                        <div class="project-image"
+                            data-images="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=1200&q=80">
+                            <img class="project-photo" alt="Admin Dashboard preview">
+                        </div>
+                        <div class="project-content">
+                            <h3 data-i18n="projects.p1.title">Admin Dashboard Customization</h3>
+                            <p data-i18n="projects.p1.desc">Murakkab ma'lumotlar bilan ishlash uchun desktop-first
+                                boshqaruv paneli. Bootstrap asosida ishlab chiqilgan.</p>
+                            <a href="https://ubiquitous-profiterole-90ae99.netlify.app/" target="_blank"
+                                rel="noopener noreferrer" data-i18n="projects.live">Live ko'rish</a>
+                        </div>
+                    </article>
+
+                    <article class="project reveal">
+                        <div class="project-image"
+                            data-images="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1200&q=80">
+                            <img class="project-photo" alt="Food delivery preview">
+                        </div>
+                        <div class="project-content">
+                            <h3 data-i18n="projects.p2.title">BurgerJoy Fastfood</h3>
+                            <p data-i18n="projects.p2.desc">Tailwind CSS asosida yaratilgan zamonaviy va yengil food
+                                delivery interfeysi, yaxshi UX oqimi bilan.</p>
+                            <a href="https://burgerjoyfastfood.netlify.app/home" target="_blank"
+                                rel="noopener noreferrer" data-i18n="projects.live">Live ko'rish</a>
+                        </div>
+                    </article>
+
+                    <article class="project reveal">
+                        <div class="project-image"
+                            data-images="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80">
+                            <img class="project-photo" alt="Registration app preview">
+                        </div>
+                        <div class="project-content">
+                            <h3 data-i18n="projects.p3.title">SmartForm JSm</h3>
+                            <p data-i18n="projects.p3.desc">Professional registration flow: input validatsiya, toza
+                                dizayn va oddiy foydalanuvchi tajribasi.</p>
+                            <a href="https://fabulous-palmier-4f5138.netlify.app/" target="_blank"
+                                rel="noopener noreferrer" data-i18n="projects.live">Live ko'rish</a>
+                        </div>
+                    </article>
+
+                    <article class="project reveal">
+                        <div class="project-image"
+                            data-images="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1618788372246-79faff0c3742?auto=format&fit=crop&w=1200&q=80">
+                            <img class="project-photo" alt="Figma concept preview">
+                        </div>
+                        <div class="project-content">
+                            <h3 data-i18n="projects.p4.title">Figma Home Pages</h3>
+                            <p data-i18n="projects.p4.desc">Minimalist uslubdagi 2 sahifali veb-sayt konsepsiyasi. Toza
+                                kompozitsiya va zamonaviy tipografika bilan ishlangan.</p>
+                            <a href="https://magical-treacle-b49de1.netlify.app/" target="_blank"
+                                rel="noopener noreferrer" data-i18n="projects.live">Live ko'rish</a>
+                        </div>
+                    </article>
+
+                    <article class="project reveal">
+                        <div class="project-image"
+                            data-images="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1523437113738-bbd3cc89fb19?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80">
+                            <img class="project-photo" alt="Portfolio design preview">
+                        </div>
+                        <div class="project-content">
+                            <h3 data-i18n="projects.p5.title">Start Design</h3>
+                            <p data-i18n="projects.p5.desc">Portfolio uchun full responsive dizayn. Turli ekran
+                                o'lchamlariga moslangan va Figma asosida ishlab chiqilgan.</p>
+                            <a href="https://earnest-mooncake-ece9cf.netlify.app/" target="_blank"
+                                rel="noopener noreferrer" data-i18n="projects.live">Live ko'rish</a>
+                        </div>
+                    </article>
+                    <article class="project reveal">
+                        <div class="project-image" data-images="./oshpaz.png">
+                            <img class="project-photo" alt="Oshpaz app preview">
+                        </div>
+                        <div class="project-content">
+                            <!-- Kalit p6 ga o'zgartirildi -->
+                            <h3 data-i18n="projects.p6.title">Oshpaz</h3>
+                            <p data-i18n="projects.p6.desc">Bu loyiha o'zbek milliy taomlarini dunyoga tanitish uchun
+                                yaratilgan zamonaviy platformadir.</p>
+                            <a href="https://graceful-froyo-e50592.netlify.app/#5" target="_blank"
+                                rel="noopener noreferrer" data-i18n="projects.live">Live ko'rish</a>
+                        </div>
+                    </article>
+                    <article class="project reveal">
+                        <div class="project-image"
+                            data-images="./procleaning.png">
+                            <img class="project-photo" alt="ProCleaning preview">
+                        </div>
+                        <div class="project-content">
+                            <h3 data-i18n="projects.p7.title">ProCleaning</h3>
+                            <p data-i18n="projects.p7.desc">ProCleaning — Professional va tezkor tozalash xizmati</p>
+                            <a href="https://pro-cleaning-pearl.vercel.app" target="_blank" rel="noopener noreferrer"
+                                data-i18n="projects.live">Live ko'rish</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="resume" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-i18n="resume.title">Resume</h2>
+                    <p data-i18n="resume.subtitle">Frontend yo'nalishidagi tajriba, skills va ish uslubim.</p>
+                </div>
+                <div class="resume-grid">
+                    <article class="resume-card reveal">
+                        <h3 data-i18n="resume.aboutTitle">About me</h3>
+                        <p data-i18n="resume.aboutDesc">Men estetik va funksional veb-sahifalarni yaratishga
+                            ixtisoslashgan frontend dasturchiman. Loyihalarda performance, code readability va
+                            responsive dizaynga katta e'tibor beraman.</p>
+                    </article>
+                    <article class="resume-card reveal">
+                        <h3 data-i18n="resume.expTitle">Experience</h3>
+                        <ul>
+                            <li data-i18n="resume.exp1">Landing page va corporate saytlar yaratish</li>
+                            <li data-i18n="resume.exp2">Admin panel va dashboard interfeyslar ishlab chiqish</li>
+                            <li data-i18n="resume.exp3">Figma dizaynlarni toza va aniq kodga aylantirish</li>
+                        </ul>
+                    </article>
+                    <article class="resume-card reveal">
+                        <h3 data-i18n="resume.skillsTitle">Skills</h3>
+                        <ul>
+                            <li data-i18n="resume.skill1">React, JavaScript (ES6+)</li>
+                            <li data-i18n="resume.skill2">Tailwind CSS, Bootstrap, SCSS</li>
+                            <li data-i18n="resume.skill3">Git/GitHub, Netlify deploy</li>
+                        </ul>
+                    </article>
+                </div>
+                <div class="skills-marquee reveal">
+                    <div class="skills-row row-left">
+                        <div class="skills-track">
+                            <span data-i18n="skills.html">HTML5</span><span data-i18n="skills.css">CSS3</span><span
+                                data-i18n="skills.js">JavaScript</span><span
+                                data-i18n="skills.ts">TypeScript</span><span data-i18n="skills.react">React</span><span
+                                data-i18n="skills.next">Next.js</span><span data-i18n="skills.redux">Redux
+                                Toolkit</span><span data-i18n="skills.tailwind">Tailwind CSS</span><span
+                                data-i18n="skills.bootstrap">Bootstrap</span><span data-i18n="skills.scss">SASS /
+                                SCSS</span>
+                        </div>
+                        <div class="skills-track">
+                            <span data-i18n="skills.html">HTML5</span><span data-i18n="skills.css">CSS3</span><span
+                                data-i18n="skills.js">JavaScript</span><span
+                                data-i18n="skills.ts">TypeScript</span><span data-i18n="skills.react">React</span><span
+                                data-i18n="skills.next">Next.js</span><span data-i18n="skills.redux">Redux
+                                Toolkit</span><span data-i18n="skills.tailwind">Tailwind CSS</span><span
+                                data-i18n="skills.bootstrap">Bootstrap</span><span data-i18n="skills.scss">SASS /
+                                SCSS</span>
+                        </div>
+                    </div>
+                    <div class="skills-row row-right">
+                        <div class="skills-track">
+                            <span data-i18n="skills.mui">Material UI</span><span data-i18n="skills.framer">Framer
+                                Motion</span><span data-i18n="skills.rest">REST API</span><span
+                                data-i18n="skills.axios">Axios</span><span data-i18n="skills.fetch">Fetch
+                                API</span><span data-i18n="skills.responsive">Responsive Design</span><span
+                                data-i18n="skills.git">Git</span><span data-i18n="skills.github">GitHub</span><span
+                                data-i18n="skills.vite">Vite</span><span data-i18n="skills.webpack">Webpack</span>
+                        </div>
+                        <div class="skills-track">
+                            <span data-i18n="skills.mui">Material UI</span><span data-i18n="skills.framer">Framer
+                                Motion</span><span data-i18n="skills.rest">REST API</span><span
+                                data-i18n="skills.axios">Axios</span><span data-i18n="skills.fetch">Fetch
+                                API</span><span data-i18n="skills.responsive">Responsive Design</span><span
+                                data-i18n="skills.git">Git</span><span data-i18n="skills.github">GitHub</span><span
+                                data-i18n="skills.vite">Vite</span><span data-i18n="skills.webpack">Webpack</span>
+                        </div>
+                    </div>
+                    <div class="skills-row row-left slow">
+                        <div class="skills-track">
+                            <span data-i18n="skills.npm">npm</span><span data-i18n="skills.netlify">Netlify</span><span
+                                data-i18n="skills.vercel">Vercel</span><span data-i18n="skills.figma">Figma to
+                                Code</span><span data-i18n="skills.seo">SEO basics</span><span
+                                data-i18n="skills.performance">Web Performance</span><span
+                                data-i18n="skills.a11y">Accessibility</span><span data-i18n="skills.landing">Landing
+                                Pages</span><span data-i18n="skills.dashboard">Dashboard UI</span><span
+                                data-i18n="skills.animation">Animation UI</span>
+                        </div>
+                        <div class="skills-track">
+                            <span data-i18n="skills.npm">npm</span><span data-i18n="skills.netlify">Netlify</span><span
+                                data-i18n="skills.vercel">Vercel</span><span data-i18n="skills.figma">Figma to
+                                Code</span><span data-i18n="skills.seo">SEO basics</span><span
+                                data-i18n="skills.performance">Web Performance</span><span
+                                data-i18n="skills.a11y">Accessibility</span><span data-i18n="skills.landing">Landing
+                                Pages</span><span data-i18n="skills.dashboard">Dashboard UI</span><span
+                                data-i18n="skills.animation">Animation UI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="resume-download reveal">
+                    <a class="btn" href="./resume.pdf" download data-i18n="resume.download">Resume PDF</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container contact-grid">
+                <article class="contact-info reveal">
+                    <h2 data-i18n="contact.title">Get In Touch</h2>
+                    <p data-i18n="contact.subtitle">Agar sizga zamonaviy portfolio, landing page yoki web-ilova kerak
+                        bo'lsa, bog'laning.</p>
+                    <ul>
+                        <li><strong data-i18n="contact.emailLabel">Email:</strong> <a
+                                href="mailto:jonibekovmardonbek564@gmail.com">jonibekovmardonbek564@gmail.com</a></li>
+                        <li><strong data-i18n="contact.telegramLabel">Telegram:</strong> <a
+                                href="https://t.me/Mardonbek_Janibekov" target="_blank"
+                                rel="noopener noreferrer">@Mardonbek_Janibekov</a></li>
+                        <li><strong data-i18n="contact.locationLabel">Location:</strong> <span
+                                data-i18n="hero.locationValue">Tashkent, Uzbekistan</span></li>
+                    </ul>
+                </article>
+                <form id="contactForm" class="card contact-form reveal" action="#" method="post">
+                    <label for="name" data-i18n="form.name">Ismingiz</label>
+                    <input id="name" name="name" type="text" placeholder="Ismingizni kiriting"
+                        data-i18n-placeholder="form.namePlaceholder" required>
+
+                    <label for="email" data-i18n="form.email">Email yoki telefon</label>
+                    <input id="email" name="email" type="text" placeholder="email@example.com"
+                        data-i18n-placeholder="form.emailPlaceholder" required>
+
+                    <label for="message" data-i18n="form.message">Xabaringiz</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Loyiha haqida yozing..."
+                        data-i18n-placeholder="form.messagePlaceholder" required></textarea>
+
+                    <div class="form-actions">
+                        <button class="btn" type="submit" data-channel="telegram"
+                            data-i18n="form.sendTelegram">Telegramga yuborish</button>
+                        <button class="btn btn-ghost" type="submit" data-channel="gmail"
+                            data-i18n="form.sendGmail">Gmailga yuborish</button>
+                    </div>
+                    <p class="form-note" data-i18n="form.note">Yuborilgan xabar avtomatik tayyor holatda Telegram yoki
+                        Gmail oynasini ochadi.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© <span id="year"></span> Mardonbek Janibekov. <span data-i18n="footer.rights">All rights
+                    reserved.</span></p>
         </div>
-
-        <div class="md:col-span-2 bento-card p-6">
-            <h3 class="text-xl font-semibold mb-4 text-gray-200">Texnologiyalarim</h3>
-            <div class="flex flex-wrap gap-2">
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm border border-slate-700">React</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm border border-slate-700">Tailwind CSS</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm border border-slate-700">JavaScript</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm border border-slate-700">Bootstrap</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm border border-slate-700">SASS</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm border border-slate-700">HTML/CSS</span>
-
-            </div>
-        </div>
-
-        <div class="md:col-span-1 bento-card p-6 flex justify-around items-center">
-            <a href="#" class="text-2xl hover:text-blue-400 transition"><i class="fab fa-github"></i></a>
-            <a href="https://t.me/Mardonbek_Janibekov" class="text-2xl hover:text-blue-400 transition"><i
-                    class="fab fa-telegram"></i></a>
-            <a href="#" class="text-2xl hover:text-blue-400 transition"><i class="fab fa-linkedin"></i></a>
-        </div>
-
-        <div class="md:col-span-2 bento-card overflow-hidden group">
-            <div class="h-60 bg-slate-800 flex items-center justify-center group-hover:bg-slate-700 transition">
-                <span class="text-gray-500 italic"><img src="./corona.png" alt=""></span>
-            </div>
-
-            <div class="p-6">
-                <h4 class="text-xl font-bold mb-2">Admin Dashboard Customization</h4>
-                <p class="text-gray-400 text-sm mb-4">Murakkab ma'lumotlarni boshqarish uchun
-                    yaratilgan zamonaviy va interaktiv interfeys.Bootstrap ishlatilgan.  <br>
-                Faqat Desktop versiya. </p>
-                <a href="https://ubiquitous-profiterole-90ae99.netlify.app/"
-                    class="text-blue-400 text-sm font-semibold hover:underline">Ko'rish →</a>
-            </div>
-        </div>
-
-        <div class="md:col-span-2 bento-card overflow-hidden group">
-            <div class="h-60 bg-slate-800 flex items-center justify-center group-hover:bg-slate-700 transition">
-                <span class="text-gray-500 italic"><img src="./rasm2.png" alt="rasm"></span>
-            </div>
-            <div class="p-6">
-                <h4 class="text-xl font-bold mb-2">Food delivery</h4>
-                <p class="text-gray-400 text-sm mb-4">"BurgerJoy: Zamonaviy UI va foydalanuvchi ishtahasini ochuvchi mukammal interfeys. Har bir detalida mehnat va sifat uyg'unligi aks etgan." <br> Tailwind CSS ishlatilgan.</p>
-                <a href="https://burgerjoyfastfood.netlify.app/home"
-                    class="text-blue-400 text-sm font-semibold hover:underline">Ko'rish →</a>
-            </div>
-        </div>
-
-        <div class="md:col-span-2 bento-card overflow-hidden group">
-            <div class="h-60 bg-slate-800 flex items-center justify-center group-hover:bg-slate-700 transition">
-                <span class="text-gray-500 italic"><img src="./rasm3.jpeg" alt=""></span>
-            </div>
-
-            <div class="p-6">
-                <h4 class="text-xl font-bold mb-2">⚡ SmartForm JSm</h4>
-                <p class="text-gray-400 text-sm mb-4">Professional Registration Suite</p>
-                <a href="https://earnest-mooncake-ece9cf.netlify.app/" class="text-blue-400 text-sm font-semibold hover:underline">Ko'rish →</a>
-            </div>
-        </div>
-
-        <div class="md:col-span-2 bento-card overflow-hidden group">
-            <div class="h-60 bg-slate-800 flex items-center justify-center group-hover:bg-slate-700 transition">
-                <span class="text-gray-500 italic"><img src="./rasm4.png" alt="rasm"></span>
-            </div>
-
-            <div class="p-6">
-                <h4 class="text-xl font-bold mb-2">Figma home pages</h4>
-                <p class="text-gray-400 text-sm mb-4">Minimalist uslubdagi 2 sahifali veb-sayt konsepsiyasi.</p>
-                <a href="https://earnest-mooncake-ece9cf.netlify.app/" class="text-blue-400 text-sm font-semibold hover:underline">Ko'rish →</a>
-            </div>
-        </div>
-
-        <div class="md:col-span-2 bento-card overflow-hidden group">
-            <div class="h-60 bg-slate-800 flex items-center justify-center group-hover:bg-slate-700 transition">
-                <span class="text-gray-500 italic"><img src="./rasm5.png" alt="rasm"></span>
-            </div>
-
-            <div class="p-6">
-                <h4 class="text-xl font-bold mb-2">Start design</h4>
-                <p class="text-gray-400 text-sm mb-4">Portfolio uchun dizayn.
-                    Full responsive, barcha ekran o'lchamlariga moslashuvchan. Figma'da yaratilgan.
-                </p>
-                <a href="https://earnest-mooncake-ece9cf.netlify.app/" class="text-blue-400 text-sm font-semibold hover:underline">Ko'rish →</a>
-            </div>
-        </div>
-
-
-    </div>
-
-    <footer class="text-center mt-10 text-gray-500 text-sm">
-        © 2024 Ismingiz | Barcha huquqlar himoyalangan
     </footer>
 
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        const header = document.querySelector(".site-header");
+        const revealItems = document.querySelectorAll(".reveal");
+        const cursorDot = document.querySelector(".cursor-dot");
+        const cursorRing = document.querySelector(".cursor-ring");
+        const contactForm = document.getElementById("contactForm");
+        const scrollProgress = document.getElementById("scrollProgress");
+        const projectImages = document.querySelectorAll(".project-image");
+        const langButtons = document.querySelectorAll(".lang-btn");
+        const langCurrent = document.getElementById("langCurrent");
+        const langCurrentLabel = document.getElementById("langCurrentLabel");
+        const langMenu = document.getElementById("langMenu");
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+
+        const translations = {
+            uz: {
+                "nav.home": "Home", "nav.portfolio": "Portfolio", "nav.resume": "Resume", "nav.contact": "Contact", "nav.cta": "Bog'lanish",
+                "hero.label": "Frontend Developer", "hero.subtitle": "Ishonchli va intuitiv raqamli tajribalarni React va zamonaviy frontend stack orqali quraman. Toza kod, kuchli UI va silliq UX.",
+                "hero.contact": "Contact", "hero.resume": "Resume", "hero.emailLabel": "Email", "hero.telegramLabel": "Telegram", "hero.locationLabel": "Manzil", "hero.locationValue": "Toshkent, O'zbekiston",
+                "portfolio.title": "Featured Projects", "portfolio.subtitle": "Ishlagan loyihalarimdan tanlangan kuchli ishlanmalar.",
+                "projects.live": "Live ko'rish",
+                "projects.p1.title": "Admin Dashboard Customization", "projects.p1.desc": "Murakkab ma'lumotlar bilan ishlash uchun desktop-first boshqaruv paneli. Bootstrap asosida ishlab chiqilgan.",
+                "projects.p2.title": "BurgerJoy Fastfood", "projects.p2.desc": "Tailwind CSS asosida yaratilgan zamonaviy va yengil food delivery interfeysi, yaxshi UX oqimi bilan.",
+                "projects.p3.title": "SmartForm JSm", "projects.p3.desc": "Professional registration flow: input validatsiya, toza dizayn va oddiy foydalanuvchi tajribasi.",
+                "projects.p4.title": "Figma Home Pages", "projects.p4.desc": "Minimalist uslubdagi 2 sahifali veb-sayt konsepsiyasi. Toza kompozitsiya va zamonaviy tipografika bilan ishlangan.",
+                "projects.p5.title": "Start Design", "projects.p5.desc": "Portfolio uchun full responsive dizayn. Turli ekran o'lchamlariga moslangan va Figma asosida ishlab chiqilgan.",
+                "projects.p6.title": "Oshpaz",
+                "projects.p6.desc": "O'zbek milliy taomlarini dunyoga tanitish uchun yaratilgan zamonaviy platforma. 3 tilda ishlaydi.",
+                "projects.p7.title": "ProCleaning",
+                "projects.p7.desc": "ProCleaning — Professional va tezkor tozalash xizmati",
+                "resume.title": "Resume", "resume.subtitle": "Frontend yo'nalishidagi tajriba, skills va ish uslubim.", "resume.download": "Resume PDF",
+                "resume.aboutTitle": "Men haqimda", "resume.aboutDesc": "Men estetik va funksional veb-sahifalarni yaratishga ixtisoslashgan frontend dasturchiman. Loyihalarda performance, kod sifati va responsive dizaynga katta e'tibor beraman.",
+                "resume.expTitle": "Tajriba", "resume.exp1": "Landing page va corporate saytlar yaratish", "resume.exp2": "Admin panel va dashboard interfeyslar ishlab chiqish", "resume.exp3": "Figma dizaynlarni toza va aniq kodga aylantirish",
+                "resume.skillsTitle": "Ko'nikmalar", "resume.skill1": "React, JavaScript (ES6+)", "resume.skill2": "Tailwind CSS, Bootstrap, SCSS", "resume.skill3": "Git/GitHub, Netlify deploy",
+                "contact.title": "Bog'lanish", "contact.subtitle": "Agar sizga zamonaviy portfolio, landing page yoki web-ilova kerak bo'lsa, bog'laning.",
+                "contact.emailLabel": "Email:",
+                "contact.telegramLabel": "Telegram:", "contact.locationLabel": "Manzil:",
+                "form.name": "Ismingiz", "form.namePlaceholder": "Ismingizni kiriting", "form.email": "Email yoki telefon", "form.emailPlaceholder": "email@example.com",
+                "form.message": "Xabaringiz", "form.messagePlaceholder": "Loyiha haqida yozing...", "form.sendTelegram": "Telegramga yuborish", "form.sendGmail": "Gmailga yuborish",
+                "form.note": "Yuborilgan xabar avtomatik tayyor holatda Telegram yoki Gmail oynasini ochadi.",
+                "footer.rights": "Barcha huquqlar himoyalangan.",
+                "skills.html": "HTML5", "skills.css": "CSS3", "skills.js": "JavaScript", "skills.ts": "TypeScript", "skills.react": "React", "skills.next": "Next.js", "skills.redux": "Redux Toolkit",
+                "skills.tailwind": "Tailwind CSS", "skills.bootstrap": "Bootstrap", "skills.scss": "SASS / SCSS", "skills.mui": "Material UI", "skills.framer": "Framer Motion", "skills.rest": "REST API",
+                "skills.axios": "Axios", "skills.fetch": "Fetch API", "skills.responsive": "Responsive Design", "skills.git": "Git", "skills.github": "GitHub", "skills.vite": "Vite", "skills.webpack": "Webpack",
+                "skills.npm": "npm", "skills.netlify": "Netlify", "skills.vercel": "Vercel", "skills.figma": "Figma to Code", "skills.seo": "SEO asoslari", "skills.performance": "Web Performance",
+                "skills.a11y": "Accessibility", "skills.landing": "Landing Pages", "skills.dashboard": "Dashboard UI", "skills.animation": "Animation UI"
+            },
+            ru: {
+                "nav.home": "Главная", "nav.portfolio": "Портфолио", "nav.resume": "Резюме", "nav.contact": "Контакты", "nav.cta": "Связаться",
+                "hero.label": "Frontend Developer", "hero.subtitle": "Создаю надежные и интуитивные цифровые интерфейсы на React и современном frontend-стеке. Чистый код, сильный UI и плавный UX.",
+                "hero.contact": "Контакт", "hero.resume": "Резюме", "hero.emailLabel": "Email", "hero.telegramLabel": "Telegram", "hero.locationLabel": "Локация", "hero.locationValue": "Ташкент, Узбекистан",
+                "portfolio.title": "Избранные проекты", "portfolio.subtitle": "Ключевые проекты, отражающие мой практический опыт.",
+                "projects.live": "Смотреть проект",
+                "projects.p1.title": "Кастомизация Admin Dashboard", "projects.p1.desc": "Desktop-first панель управления для работы со сложными данными. Реализовано на Bootstrap.",
+                "projects.p2.title": "BurgerJoy Fastfood", "projects.p2.desc": "Современный и легкий интерфейс доставки еды на Tailwind CSS с продуманным UX-потоком.",
+                "projects.p3.title": "SmartForm JSm", "projects.p3.desc": "Профессиональный registration flow: валидация полей, чистый дизайн и понятный пользовательский путь.",
+                "projects.p4.title": "Figma Home Pages", "projects.p4.desc": "Минималистичная концепция из 2 страниц с аккуратной композицией и современной типографикой.",
+                "projects.p5.title": "Start Design", "projects.p5.desc": "Полностью адаптивный дизайн портфолио, оптимизированный под разные размеры экранов.",
+                "projects.p6.title": "Oshpaz",
+                "projects.p6.desc": "Современная платформа для продвижения узбекской кухни во всем мире. Работает на 3 языках.",
+                "projects.p7.desc": "Высокоэффективный лендинг для профессиональных и быстрых клининговых услуг. Оснащен липкой навигацией и интерактивными элементами для удобства пользователей.",
+                "resume.title": "Резюме", "resume.subtitle": "Опыт, навыки и подход к frontend-разработке.", "resume.download": "Скачать резюме",
+                "resume.aboutTitle": "Обо мне", "resume.aboutDesc": "Я frontend-разработчик, специализирующийся на эстетичных и функциональных веб-интерфейсах. В проектах делаю упор на производительность, чистый код и адаптивный дизайн.",
+                "resume.expTitle": "Опыт", "resume.exp1": "Создание landing page и корпоративных сайтов", "resume.exp2": "Разработка интерфейсов admin panel и dashboard", "resume.exp3": "Преобразование Figma-дизайнов в чистый и точный код",
+                "resume.skillsTitle": "Навыки", "resume.skill1": "React, JavaScript (ES6+)", "resume.skill2": "Tailwind CSS, Bootstrap, SCSS", "resume.skill3": "Git/GitHub, деплой на Netlify",
+                "contact.title": "Связаться", "contact.subtitle": "Если вам нужен современный портфолио-сайт, лендинг или веб-приложение — напишите мне.",
+                "contact.emailLabel": "Email:",
+                "contact.telegramLabel": "Telegram:", "contact.locationLabel": "Локация:",
+                "form.name": "Ваше имя", "form.namePlaceholder": "Введите ваше имя", "form.email": "Email или телефон", "form.emailPlaceholder": "email@example.com",
+                "form.message": "Ваше сообщение", "form.messagePlaceholder": "Напишите о проекте...", "form.sendTelegram": "Отправить в Telegram", "form.sendGmail": "Отправить в Gmail",
+                "form.note": "После отправки автоматически откроется Telegram или Gmail с готовым сообщением.",
+                "footer.rights": "Все права защищены.",
+                "skills.html": "HTML5", "skills.css": "CSS3", "skills.js": "JavaScript", "skills.ts": "TypeScript", "skills.react": "React", "skills.next": "Next.js", "skills.redux": "Redux Toolkit",
+                "skills.tailwind": "Tailwind CSS", "skills.bootstrap": "Bootstrap", "skills.scss": "SASS / SCSS", "skills.mui": "Material UI", "skills.framer": "Framer Motion", "skills.rest": "REST API",
+                "skills.axios": "Axios", "skills.fetch": "Fetch API", "skills.responsive": "Adaptive Design", "skills.git": "Git", "skills.github": "GitHub", "skills.vite": "Vite", "skills.webpack": "Webpack",
+                "skills.npm": "npm", "skills.netlify": "Netlify", "skills.vercel": "Vercel", "skills.figma": "Figma to Code", "skills.seo": "SEO basics", "skills.performance": "Web Performance",
+                "skills.a11y": "Accessibility", "skills.landing": "Landing Pages", "skills.dashboard": "Dashboard UI", "skills.animation": "Animation UI"
+            },
+            en: {
+                "nav.home": "Home", "nav.portfolio": "Portfolio", "nav.resume": "Resume", "nav.contact": "Contact", "nav.cta": "Get In Touch",
+                "hero.label": "Frontend Developer", "hero.subtitle": "I build reliable and intuitive digital experiences with React and a modern frontend stack. Clean code, strong UI, and smooth UX.",
+                "hero.contact": "Contact", "hero.resume": "Resume", "hero.emailLabel": "Email", "hero.telegramLabel": "Telegram", "hero.locationLabel": "Location", "hero.locationValue": "Tashkent, Uzbekistan",
+                "portfolio.title": "Featured Projects", "portfolio.subtitle": "Selected projects that reflect my practical experience.",
+                "projects.live": "View live",
+                "projects.p1.title": "Admin Dashboard Customization", "projects.p1.desc": "A desktop-first admin panel for managing complex data flows, built with Bootstrap.",
+                "projects.p2.title": "BurgerJoy Fastfood", "projects.p2.desc": "A modern and lightweight food delivery interface built with Tailwind CSS and strong UX flow.",
+                "projects.p3.title": "SmartForm JSm", "projects.p3.desc": "Professional registration flow with validation, clean visuals, and user-friendly interactions.",
+                "projects.p4.title": "Figma Home Pages", "projects.p4.desc": "A minimalist two-page web concept with clean composition and contemporary typography.",
+                "projects.p5.title": "Start Design", "projects.p5.desc": "A fully responsive portfolio concept optimized for all major screen sizes.",
+                "projects.p6.title": "Oshpaz", "projects.p6.desc": "A modern platform for promoting Uzbek cuisine worldwide. Works in 3 languages.",
+                "projects.p7.desc": "A high-performance landing page designed for professional and fast cleaning services. Enhanced with sticky navigation and interactive elements for a seamless user experience.",
+                "resume.title": "Resume", "resume.subtitle": "Frontend experience, skills, and working style.", "resume.download": "Resume PDF",
+                "resume.aboutTitle": "About me", "resume.aboutDesc": "I am a frontend developer focused on creating aesthetic and functional web interfaces. I prioritize performance, clean code, and responsive design in every project.",
+                "resume.expTitle": "Experience", "resume.exp1": "Building landing pages and corporate websites", "resume.exp2": "Developing admin panel and dashboard interfaces", "resume.exp3": "Converting Figma designs into clean, accurate code",
+                "resume.skillsTitle": "Skills", "resume.skill1": "React, JavaScript (ES6+)", "resume.skill2": "Tailwind CSS, Bootstrap, SCSS", "resume.skill3": "Git/GitHub, Netlify deployment",
+                "contact.title": "Get In Touch", "contact.subtitle": "If you need a modern portfolio, landing page, or web app, feel free to contact me.",
+                "contact.emailLabel": "Email:",
+                "contact.telegramLabel": "Telegram:", "contact.locationLabel": "Location:",
+                "form.name": "Your name", "form.namePlaceholder": "Enter your name", "form.email": "Email or phone", "form.emailPlaceholder": "email@example.com",
+                "form.message": "Your message", "form.messagePlaceholder": "Tell me about your project...", "form.sendTelegram": "Send via Telegram", "form.sendGmail": "Send via Gmail",
+                "form.note": "Submitting opens Telegram or Gmail with a pre-filled message.",
+                "footer.rights": "All rights reserved.",
+                "skills.html": "HTML5", "skills.css": "CSS3", "skills.js": "JavaScript", "skills.ts": "TypeScript", "skills.react": "React", "skills.next": "Next.js", "skills.redux": "Redux Toolkit",
+                "skills.tailwind": "Tailwind CSS", "skills.bootstrap": "Bootstrap", "skills.scss": "SASS / SCSS", "skills.mui": "Material UI", "skills.framer": "Framer Motion", "skills.rest": "REST API",
+                "skills.axios": "Axios", "skills.fetch": "Fetch API", "skills.responsive": "Responsive Design", "skills.git": "Git", "skills.github": "GitHub", "skills.vite": "Vite", "skills.webpack": "Webpack",
+                "skills.npm": "npm", "skills.netlify": "Netlify", "skills.vercel": "Vercel", "skills.figma": "Figma to Code", "skills.seo": "SEO basics", "skills.performance": "Web Performance",
+                "skills.a11y": "Accessibility", "skills.landing": "Landing Pages", "skills.dashboard": "Dashboard UI", "skills.animation": "Animation UI"
+            }
+        };
+
+        const applyLanguage = (lang) => {
+            const dict = translations[lang] || translations.uz;
+            document.documentElement.lang = lang;
+            document.querySelectorAll("[data-i18n]").forEach((node) => {
+                const key = node.dataset.i18n;
+                if (dict[key]) {
+                    node.textContent = dict[key];
+                }
+            });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+                const key = node.dataset.i18nPlaceholder;
+                if (dict[key]) {
+                    node.placeholder = dict[key];
+                }
+            });
+            langButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
+            if (langCurrentLabel) {
+                langCurrentLabel.textContent = lang.toUpperCase();
+            }
+            if (langMenu && langCurrent) {
+                langMenu.classList.remove("open");
+                langCurrent.setAttribute("aria-expanded", "false");
+            }
+            localStorage.setItem("site_lang", lang);
+        };
+
+        window.addEventListener("scroll", () => {
+            header.classList.toggle("scrolled", window.scrollY > 80);
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+            scrollProgress.style.width = `${progress}%`;
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("in-view");
+                }
+            });
+        }, { threshold: 0.18 });
+
+        revealItems.forEach((item) => observer.observe(item));
+
+        const updateCursor = () => {
+            ringX += (mouseX - ringX) * 0.18;
+            ringY += (mouseY - ringY) * 0.18;
+            cursorRing.style.left = `${ringX}px`;
+            cursorRing.style.top = `${ringY}px`;
+            requestAnimationFrame(updateCursor);
+        };
+
+        window.addEventListener("mousemove", (event) => {
+            mouseX = event.clientX;
+            mouseY = event.clientY;
+            cursorDot.style.left = `${mouseX}px`;
+            cursorDot.style.top = `${mouseY}px`;
+        });
+
+        window.addEventListener("mousedown", () => document.body.classList.add("cursor-active"));
+        window.addEventListener("mouseup", () => document.body.classList.remove("cursor-active"));
+
+        if (langCurrent && langMenu) {
+            langCurrent.addEventListener("click", () => {
+                const isOpen = langMenu.classList.toggle("open");
+                langCurrent.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            document.addEventListener("click", (event) => {
+                if (!event.target.closest(".lang-switch")) {
+                    langMenu.classList.remove("open");
+                    langCurrent.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        langButtons.forEach((btn) => {
+            btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+        });
+
+        if (contactForm) {
+            contactForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const submitter = event.submitter;
+                const channel = submitter?.dataset?.channel || "telegram";
+
+                const name = document.getElementById("name").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const message = document.getElementById("message").value.trim();
+
+                const text = `Yangi xabar:\nIsm: ${name}\nAloqa: ${email}\nXabar: ${message}`;
+                const telegramUrl = `https://t.me/Mardonbek_Janibekov?text=${encodeURIComponent(text)}`;
+                const gmailUrl = `mailto:jonibekovmardonbek564@gmail.com?subject=Portfolio%20Contact%20-%20${encodeURIComponent(name)}&body=Ism:%20${encodeURIComponent(name)}%0AAloqa:%20${encodeURIComponent(email)}%0A%0AXabar:%0A${encodeURIComponent(message)}`;
+
+                window.open(channel === "gmail" ? gmailUrl : telegramUrl, "_blank");
+                contactForm.reset();
+            });
+        }
+
+        projectImages.forEach((holder) => {
+            const photo = holder.querySelector(".project-photo");
+            const images = holder.dataset.images?.split(",").map((item) => item.trim()).filter(Boolean) || [];
+            if (!photo || images.length === 0) {
+                return;
+            }
+
+            let index = 0;
+            photo.src = images[0];
+
+            setInterval(() => {
+                index = (index + 1) % images.length;
+                photo.classList.add("swap");
+                setTimeout(() => {
+                    photo.src = images[index];
+                    photo.classList.remove("swap");
+                }, 220);
+            }, 3400);
+        });
+
+        applyLanguage(localStorage.getItem("site_lang") || "uz");
+        updateCursor();
+    </script>
 </body>
 
 </html>

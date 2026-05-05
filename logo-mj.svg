@@ -1,0 +1,33 @@
+<svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mjGradient" x1="28" y1="28" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 110) rotate(90) scale(110)">
+      <stop stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#070C18"/>
+    </radialGradient>
+    <filter id="softGlow" x="10" y="10" width="200" height="200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="14" y="14" width="192" height="192" rx="44" fill="url(#bgGlow)"/>
+  <rect x="14" y="14" width="192" height="192" rx="44" stroke="url(#mjGradient)" stroke-opacity="0.5" stroke-width="2"/>
+
+  <path
+    d="M62 156V64H82L110 111L138 64H158V156H136V103L110 145L84 103V156H62Z"
+    fill="url(#mjGradient)"
+    filter="url(#softGlow)"
+  />
+  <path
+    d="M165 64H187V128C187 145 178 157 156 159V140C163 139 165 136 165 128V64Z"
+    fill="url(#mjGradient)"
+    filter="url(#softGlow)"
+  />
+</svg>
